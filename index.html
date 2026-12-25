@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CleanList — Clean your CSV &amp; contact list in the browser</title>
+  <meta name="description" content="Free browser-based CSV and contact-list cleaner: trim spaces, remove duplicates and blank rows/columns, normalize emails. Your file never leaves your device." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <h1>CleanList</h1>
+    <p class="tagline">Clean CSV files and contact lists right in your browser. No upload, no sign-up, no file leaves your device.</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <h2>1 · Load your list</h2>
+      <div class="row">
+        <label class="btn file-btn">
+          <input type="file" id="fileInput" accept=".csv,.txt,.xlsx,.xls" hidden />
+          Choose CSV / text file
+        </label>
+        <button id="sampleBtn" class="btn ghost">Load sample messy list</button>
+      </div>
+      <textarea id="pasteArea" rows="8" placeholder="…or paste your CSV or contact list here, one row per line:&#10;Name,Email,Phone&#10;John Doe ,John@Example.com,+49 152 000 0000"></textarea>
+
+      <h2>2 · Clean options</h2>
+      <div class="options">
+        <label><input type="checkbox" id="optTrim" checked /> Trim spaces around every cell</label>
+        <label><input type="checkbox" id="optCollapse" checked /> Collapse double spaces</label>
+        <label><input type="checkbox" id="optEmail" checked /> Normalize emails (lowercase, trim)</label>
+        <label><input type="checkbox" id="optBlankRows" checked /> Remove duplicate rows</label>
+        <label><input type="checkbox" id="optBlankCols" checked /> Remove empty columns</label>
+        <label><input type="checkbox" id="optDedupe" checked /> Remove duplicate rows</label>
+        <label class="inline">Dedupe by column:
+          <select id="dedupeCol"><option value="">Whole row</option></select>
+        </label>
+      </div>
+
+      <div class="row">
+        <button id="cleanBtn" class="btn primary">Clean my list</button>
+        <button id="resetBtn" class="btn ghost">Reset</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>3 · Result</h2>
+      <div id="stats" class="stats">No list loaded yet.</div>
+      <div class="row">
+        <button id="downloadBtn" class="btn primary" disabled>Download cleaned CSV</button>
+      </div>
+      <div class="table-wrap">
+        <table id="preview"><thead></thead><tbody></tbody></table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Processing happens locally in your browser — the file is never sent to a server.</p>
+    <p>Have a large or messy file you don't want to touch yourself? <a href="https://www.fiverr.com/sahraoui_jadla" target="_blank" rel="noopener">Get a manual cleanup here</a>.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
